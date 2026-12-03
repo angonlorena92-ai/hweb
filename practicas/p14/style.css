@@ -21,6 +21,9 @@ a:link {
 }
 a:visited {
     color: #921A66;
+    text-decoration: none; /* Ej 2.4 */
+    border-bottom: 1px dotted; /* Ej 2.5 */
+    padding-bottom: 0.1em; /* Ej 2.6 */
 }
 a:focus {
     color: #921A66;
@@ -80,6 +83,7 @@ a:active {
     background-color: #FFF;
     line-height: 1.5em;
     padding: 1em;
+    border: double #FFBC53;
 }
 #products h2 {
     font-size: 1.2em;
@@ -91,6 +95,9 @@ a:active {
     font-size: 1em;
     text-transform: uppercase;
     color: #F26521;
+    border-top: 1px solid; /* Ej 2.3 */
+    border-left: 3px solid; /* Ej 2.3 */
+    padding-left: 1em; /* Ej 2.3 */
 }
 
 /* estilos para el cuadro de testimonios */
@@ -102,6 +109,7 @@ a:active {
     color: #633;
     padding: 1em;
     padding-left: 55px;
+    border-radius: 20px;
 }
 
 #testimonials h2 {
