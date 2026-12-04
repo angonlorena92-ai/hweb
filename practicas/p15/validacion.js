@@ -48,6 +48,30 @@ function validar_email() {
     return sinErrores;
 }
 
+var msgTel = '';
+
+function validar_telefono() {
+    let entrada = document.getElementById("form-tel").value.trim();
+    let divError = document.getElementById('err-tel');
+    let sinErrores = true;
+
+    divError.innerHTML = '';
+
+    if (entrada === "") {
+        msgTel = "El número telefónico no puede estar vacío.";
+        sinErrores = false;
+    } else if (!/^\d{10}$/.test(entrada)) {
+        msgTel = "El número telefónico debe tener exactamente 10 dígitos.";
+        sinErrores = false;
+    }
+
+    if (!sinErrores) {
+        divError.innerHTML = '<span style="color: red;">' + msgTel + '</span>';
+    }
+
+    return sinErrores;
+}
+
 // Eventos onFocus y onBlur del Ejercicio 4
 inputNombre.addEventListener('focus', function() {
     document.getElementById('err-name').innerHTML = '';
@@ -66,6 +90,10 @@ form.addEventListener('submit', function(event) {
     }
 
     if (!validar_email()) {
+        hayErrores = true;
+    }
+
+    if (!validar_telefono()) {
         hayErrores = true;
     }
 
