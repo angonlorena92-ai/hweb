@@ -1,0 +1,47 @@
+var form = document.getElementById('formularioTenis');
+var inputNombre = document.getElementById('form-name');
+var msgNombre = '';
+
+function validar_nombre() {
+    let entrada = inputNombre.value.trim();
+    let divError = document.getElementById('err-name');
+    let sinErrores = true;
+
+    divError.innerHTML = '';
+
+    if (entrada === "") {
+        msgNombre = "El campo de nombre no puede estar vacío.";
+        sinErrores = false;
+    } else if (entrada.length > 100) {
+        msgNombre = "El nombre no debe exceder los 100 caracteres.";
+        sinErrores = false;
+    }
+
+    if (!sinErrores) {
+        divError.innerHTML = '<span style="color: red;">' + msgNombre + '</span>';
+    }
+
+    return sinErrores;
+}
+
+// Eventos onFocus y onBlur del Ejercicio 4
+inputNombre.addEventListener('focus', function() {
+    document.getElementById('err-name').innerHTML = '';
+});
+
+inputNombre.addEventListener('blur', function() {
+    validar_nombre();
+});
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+    let hayErrores = false;
+
+    if (!validar_nombre()) {
+        hayErrores = true;
+    }
+
+    if (!hayErrores) {
+        this.submit();
+    }
+});
