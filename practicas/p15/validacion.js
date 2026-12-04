@@ -114,6 +114,27 @@ function validar_color() {
     return sinErrores;
 }
 
+var msgFeatures = '';
+
+function validar_caracteristicas() {
+    let marcadas = document.querySelectorAll('input[name="features[]"]:checked');
+    let divError = document.getElementById('err-features');
+    let sinErrores = true;
+
+    divError.innerHTML = '';
+
+    if (marcadas.length === 0) {
+        msgFeatures = "Debes seleccionar al menos una característica.";
+        sinErrores = false;
+    }
+
+    if (!sinErrores) {
+        divError.innerHTML = '<span style="color: red;">' + msgFeatures + '</span>';
+    }
+
+    return sinErrores;
+}
+
 
 // Eventos onFocus y onBlur del Ejercicio 4
 inputNombre.addEventListener('focus', function() {
@@ -145,6 +166,10 @@ form.addEventListener('submit', function(event) {
     }
    
     if (!validar_color()) {
+        hayErrores = true;
+    }
+
+    if (!validar_caracteristicas()) {
         hayErrores = true;
     }
 
