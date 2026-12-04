@@ -93,6 +93,27 @@ function validar_historia() {
     return sinErrores;
 }
 
+var msgColor = '';
+
+function validar_color() {
+    let seleccionado = document.querySelector('input[name="color"]:checked');
+    let divError = document.getElementById('err-color');
+    let sinErrores = true;
+
+    divError.innerHTML = '';
+
+    if (!seleccionado) {
+        msgColor = "Debe estar seleccionado un color por defecto.";
+        sinErrores = false;
+    }
+
+    if (!sinErrores) {
+        divError.innerHTML = '<span style="color: red;">' + msgColor + '</span>';
+    }
+
+    return sinErrores;
+}
+
 
 // Eventos onFocus y onBlur del Ejercicio 4
 inputNombre.addEventListener('focus', function() {
@@ -122,7 +143,10 @@ form.addEventListener('submit', function(event) {
     if (!validar_historia()) {
         hayErrores = true;
     }
-
+   
+    if (!validar_color()) {
+        hayErrores = true;
+    }
 
     if (!hayErrores) {
         this.submit();
