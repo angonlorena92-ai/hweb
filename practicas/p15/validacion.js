@@ -24,6 +24,30 @@ function validar_nombre() {
     return sinErrores;
 }
 
+var msgEmail = '';
+
+function validar_email() {
+    let entrada = document.getElementById("form-email").value.trim();
+    let divError = document.getElementById('err-email');
+    let sinErrores = true;
+
+    divError.innerHTML = '';
+
+    if (entrada === "") {
+        msgEmail = "El campo de e-mail no puede estar vacío.";
+        sinErrores = false;
+    } else if (entrada.length > 50) {
+        msgEmail = "El e-mail no debe exceder los 50 caracteres.";
+        sinErrores = false;
+    }
+
+    if (!sinErrores) {
+        divError.innerHTML = '<span style="color: red;">' + msgEmail + '</span>';
+    }
+
+    return sinErrores;
+}
+
 // Eventos onFocus y onBlur del Ejercicio 4
 inputNombre.addEventListener('focus', function() {
     document.getElementById('err-name').innerHTML = '';
@@ -41,7 +65,12 @@ form.addEventListener('submit', function(event) {
         hayErrores = true;
     }
 
+    if (!validar_email()) {
+        hayErrores = true;
+    }
+
     if (!hayErrores) {
         this.submit();
     }
+
 });
