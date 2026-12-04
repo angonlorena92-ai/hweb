@@ -1,91 +1,124 @@
-<!DOCTYPE html >
-<html>
+<!DOCTYPE html>
+<html lang="es">
 
   <head>
-    <meta charset="utf-8" >
-    <title>Registro al Concurso</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro al Concurso &ldquo;Chidos mis Tenis&rdquo;</title>
     <style type="text/css">
-      ol, ul { 
-      list-style-type: none;
+      ol, ul {
+        list-style-type: none;
       }
     </style>
   </head>
 
   <body>
-    <h1>Registro al Concurso &ldquo;Chidos mis Tenis&rdquo;</h1>
 
-    <p>¿Quieres cambiar tus viejos tenis por un par personalizado de Tenis Mike&#169;?<br><br>Justifica el por qué tus tenis se <em>tienen que</em> ir y tú puede ser uno de los diez afortunados ganadores.</p>
-
-    <form id="formularioTenis" action="http://52.43.117.247/neo/classroom/tw/concurso.php" method="post">
-
-    <h2>Información de Participación</h2>
-
-      <fieldset>
-        <legend>Información Personal</legend>
-
+    <header>
+      <h1>Registro al Concurso &ldquo;Chidos mis Tenis&rdquo;</h1>
+      <nav aria-label="Navegación principal">
         <ul>
-          <li><label for="form-name">Nombre:</label> <input type="text" name="name" id="form-name"><div id="err-name"></div></li>
-          <li><label for="form-email">Dirección de E-mail:</label> <input type="email" name="email" id="form-email"><div id="err-email"></div></li>          
-          <li><label for="form-tel">Número Telefónico:</label> <input type="tel" name="phone" id="form-tel"><div id="err-tel"></div></li>
-          <li><label for="form-story">Mis tenis son tan feos porque...</label><br><textarea name="story" rows="4" cols="60" id="form-story" placeholder="No más de 250 caracteres de longitud"></textarea><div id="err-story"></div></li>
+          <li><a href="#introduccion">Inicio y concurso</a></li>
+          <li><a href="#formulario-seccion">Participar</a></li>
+          <li><a href="#contacto">Contacto</a></li>
         </ul>
-      </fieldset>
+      </nav>
+    </header>
 
-      <h2>Diseña tus Mike personalizados:</h2>
+    <main>
+      <section id="introduccion">
+        <h2>Presentación del concurso</h2>
+        <p>
+          ¿Quieres cambiar tus viejos tenis por un par personalizado de Tenis Mike&#169;?<br><br>
+          Justifica el por qué tus tenis se <em>tienen que</em> ir y tú puede ser uno de los diez afortunados ganadores.
+        </p>
+      </section>
 
-      <fieldset>
-        <legend>Diseño personalizado del Tenis</legend>
+      <section id="formulario-seccion">
+        <h2>Información de Participación</h2>
 
-        <fieldset>
-          <legend>Color <em>(escoge uno)</em>:</legend>
-          <ul>
-            <li><label><input type="radio" name="color" value="red"> Rojo</label></li>
-            <li><input type="radio" name="color" value="blue" checked=""> Azul</li>
-            <li><input type="radio" name="color" value="black"> Negro</li>
-            <li><input type="radio" name="color" value="silver"> Plateado</li>
-            <div id="err-color"></div>
+        <form id="formularioTenis" action="http://52.43.117.247/neo/classroom/tw/concurso.php" method="post">
+
+          <fieldset>
+            <legend>Información Personal</legend>
+
+            <ul>
+              <li><label for="form-name">Nombre:</label> <input type="text" name="name" id="form-name"><div id="err-name"></div></li>
+              <li><label for="form-email">Dirección de E-mail:</label> <input type="email" name="email" id="form-email"><div id="err-email"></div></li>
+              <li><label for="form-tel">Número Telefónico:</label> <input type="tel" name="phone" id="form-tel"><div id="err-tel"></div></li>
+              <li><label for="form-story">Mis tenis son tan feos porque...</label><br><textarea name="story" rows="4" cols="60" id="form-story" placeholder="No más de 250 caracteres de longitud"></textarea><div id="err-story"></div></li>
             </ul>
-            
-        </fieldset>
+          </fieldset>
 
-        <fieldset>
-          <legend>Características <em>(escoge tatnas como quieras)</em></legend>
-          <ul>
-            <li><input type="checkbox" name="features[]" value="laces"> Cordones Brillantes</li>
-            <li><input type="checkbox" name="features[]" value="logo" checked> Logo Metálico</li>
-            <li><input type="checkbox" name="features[]" value="heels"> Suela Luminosa</li>
-            <li><input type="checkbox" name="features[]" value="mp3"> WiFi-integrado</li>
-          </ul>
-           <div id="err-features"></div>
-        </fieldset>
+          <h2>Diseña tus Mike personalizados:</h2>
 
-        <fieldset>
-          <legend>Talla</legend>
-          <p>Las medidas reflejan el estándar masculino: 
-            <select name="size" id="form-size" size="1">
-              <option value="seleccionar" selected>seleccionar</option>
-              <option>5</option>
-              <option>6</option>
-              <option>7</option>
-              <option>8</option>
-              <option>9</option>
-              <option>10</option>
-              <option>11</option>
-              <option>12</option>
-              <option>13</option>
-            </select>
+          <fieldset>
+            <legend>Diseño personalizado del Tenis</legend>
+
+            <fieldset>
+              <legend>Color <em>(escoge uno)</em>:</legend>
+              <ul>
+                <li><label><input type="radio" name="color" value="red"> Rojo</label></li>
+                <li><input type="radio" name="color" value="blue" checked=""> Azul</li>
+                <li><input type="radio" name="color" value="black"> Negro</li>
+                <li><input type="radio" name="color" value="silver"> Plateado</li>
+              </ul>
+              <div id="err-color"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Características <em>(escoge tatnas como quieras)</em></legend>
+              <ul>
+                <li><input type="checkbox" name="features[]" value="laces"> Cordones Brillantes</li>
+                <li><input type="checkbox" name="features[]" value="logo" checked> Logo Metálico</li>
+                <li><input type="checkbox" name="features[]" value="heels"> Suela Luminosa</li>
+                <li><input type="checkbox" name="features[]" value="mp3"> WiFi-integrado</li>
+              </ul>
+              <div id="err-features"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Talla</legend>
+              <p>Las medidas reflejan el estándar masculino:
+                <select name="size" id="form-size" size="1">
+                  <option value="seleccionar" selected>seleccionar</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                  <option>9</option>
+                  <option>10</option>
+                  <option>11</option>
+                  <option>12</option>
+                  <option>13</option>
+                </select>
+              </p>
+              <div id="err-size"></div>
+            </fieldset>
+
+          </fieldset>
+
+          <p>
+            <input type="submit" value="¡Chidos mis Tenis!">
+            <input type="reset">
           </p>
-          <div id="err-size"></div>
-        </fieldset>
 
-      </fieldset>
+        </form>
+      </section>
 
-      <p>
-        <input type="submit" value="¡Chidos mis Tenis!">
-        <input type="reset">
-      </p>
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <address>
+          <p>Email: <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a></p>
+          <p>Teléfono: +52 222 000 0000</p>
+        </address>
+      </section>
+    </main>
 
-    </form>
+    <footer>
+      <p>&copy; 2026 Concurso &ldquo;Chidos mis Tenis&rdquo;. Todos los derechos reservados.</p>
+    </footer>
+
     <script src="validacion.js"></script>
   </body>
 </html>
