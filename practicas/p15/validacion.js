@@ -135,6 +135,27 @@ function validar_caracteristicas() {
     return sinErrores;
 }
 
+var msgSize = '';
+
+function validar_talla() {
+    let talla = document.getElementById("form-size").value;
+    let divError = document.getElementById('err-size');
+    let sinErrores = true;
+
+    divError.innerHTML = '';
+
+    if (talla === "" || talla === "seleccionar") {
+        msgSize = "Debes seleccionar una talla numérica.";
+        sinErrores = false;
+    }
+
+    if (!sinErrores) {
+        divError.innerHTML = '<span style="color: red;">' + msgSize + '</span>';
+    }
+
+    return sinErrores;
+}
+
 
 // Eventos onFocus y onBlur del Ejercicio 4
 inputNombre.addEventListener('focus', function() {
@@ -170,6 +191,10 @@ form.addEventListener('submit', function(event) {
     }
 
     if (!validar_caracteristicas()) {
+        hayErrores = true;
+    }
+
+    if (!validar_talla()) {
         hayErrores = true;
     }
 
