@@ -72,6 +72,28 @@ function validar_telefono() {
     return sinErrores;
 }
 
+var msgStory = '';
+
+function validar_historia() {
+    let entrada = document.getElementById("form-story").value.trim();
+    let divError = document.getElementById('err-story');
+    let sinErrores = true;
+
+    divError.innerHTML = '';
+
+    if (entrada.length > 250) {
+        msgStory = "La historia no debe exceder los 250 caracteres.";
+        sinErrores = false;
+    }
+
+    if (!sinErrores) {
+        divError.innerHTML = '<span style="color: red;">' + msgStory + '</span>';
+    }
+
+    return sinErrores;
+}
+
+
 // Eventos onFocus y onBlur del Ejercicio 4
 inputNombre.addEventListener('focus', function() {
     document.getElementById('err-name').innerHTML = '';
@@ -96,6 +118,11 @@ form.addEventListener('submit', function(event) {
     if (!validar_telefono()) {
         hayErrores = true;
     }
+    
+    if (!validar_historia()) {
+        hayErrores = true;
+    }
+
 
     if (!hayErrores) {
         this.submit();
